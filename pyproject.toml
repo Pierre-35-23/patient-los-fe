@@ -1,0 +1,10 @@
+[project]
+name = "patient-los-fe"
+version = "0.1.0"
+description = "Streamlit frontend for the PatientLOS application"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "streamlit>=1.68.0",
+]
