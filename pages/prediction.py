@@ -33,6 +33,7 @@ st.markdown(
             color: white;
             font-size: 2.3rem;
             margin-bottom: 0.3rem;
+            text-align: center;
         }
 
         .hero p {
@@ -65,6 +66,19 @@ st.markdown(
             margin-bottom: 0.5rem;
         }
 
+        div.stButton > button[kind="primary"] {
+    background-color: #176b87;
+    color: white;
+    border: 1px solid #176b87;
+    font-weight: 600;
+}
+
+div.stButton > button[kind="primary"]:hover {
+    background-color: #102a43;
+    border-color: #102a43;
+    color: white;
+}
+
         .disclaimer {
             background: rgba(217, 119, 6, 0.09);
             border-left: 4px solid #d97706;
@@ -96,15 +110,6 @@ st.markdown(
 </div>
     """,
     unsafe_allow_html=True,
-)
-
-
-st.markdown(
-    """
-    Explore hospital admission patterns, patient characteristics
-    and experimental predictions to better understand hospital
-    length of stay.
-    """
 )
 
 st.divider()
@@ -187,7 +192,7 @@ with col1:
         "Age at admission",
         min_value=0,
         max_value=120,
-        value=50,
+        value=25,
         step=1,
         format="%d",
     )
@@ -300,41 +305,39 @@ if submitted:
         st.divider()
         st.header("Prediction results")
 
-        if category == "long_stay":
-            st.warning(
-                "Predicted category: Long stay "
-                "(4 days or longer)"
-            )
-        elif category == "short_stay":
-            st.success(
-                "Predicted category: Short stay "
-                "(under 4 days)"
-            )
-        else:
+        if category not in ["long_stay", "short_stay"]:
             st.error("The backend returned an unknown category.")
             st.stop()
 
-        st.markdown("#### Predicted probability distribution")
+        st.markdown("#### Prediction result")
 
-        col1, col2 = st.columns(2)
+        if category == "long_stay":
+            result_colour = "#d97706"
+            result_label = "Long stay (4 days or longer)"
+        else:
+            result_colour = "#176b87"
+            result_label = "Short stay (under 4 days)"
 
-        with col1:
-            st.metric(
-                "Short stay",
-                f"{short_probability:.1%}",
-            )
-            st.progress(
-                max(0.0, min(1.0, short_probability))
-            )
-
-        with col2:
-            st.metric(
-                "Long stay",
-                f"{long_probability:.1%}",
-            )
-            st.progress(
-                max(0.0, min(1.0, long_probability))
-            )
+        st.markdown(
+            f"""
+            <div style="
+                background-color: {result_colour}18;
+                border-left: 6px solid {result_colour};
+                padding: 1.5rem;
+                border-radius: 12px;
+                margin-bottom: 1rem;
+            ">
+                <h3 style="color: {result_colour}; margin: 0;">
+                    {result_label}
+                </h3>
+                <p style="margin: 0.5rem 0 0 0;">
+                   Probability: {(long_probability if category == "long_stay" else short_probability):.1%}
+                    { " " if category == "long_stay" else "" }
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
         st.caption(
             f"Model version: {result['model_version']}"

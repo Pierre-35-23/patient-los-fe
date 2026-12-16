@@ -1,4 +1,3 @@
-
 import streamlit as st
 
 # --------------------------------------------------
@@ -6,7 +5,7 @@ import streamlit as st
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="PatientLOS | Hospital Analytics",
+    page_title="Bed Ahead | Hospital Analytics",
     page_icon="🏥",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -20,20 +19,13 @@ overview = st.Page(
     "pages/overview.py",
     title="Dashboard Overview",
     icon=":material/dashboard:",
-    default=True,
 )
-
-dataset = st.Page(
-    "pages/dataset.py",
-    title="Dataset Exploration",
-    icon=":material/analytics:",
-)
-
 
 prediction = st.Page(
     "pages/prediction.py",
     title="Patient Prediction",
     icon=":material/patient_list:",
+    default=True,
 )
 
 explainability = st.Page(
@@ -42,21 +34,18 @@ explainability = st.Page(
     icon=":material/psychology:",
 )
 
-
 # --------------------------------------------------
 # SIDEBAR NAVIGATION
 # --------------------------------------------------
 
 pg = st.navigation(
     [
-        overview,
-        dataset,
         prediction,
+        overview,
         explainability,
     ],
     position="sidebar",
 )
-
 
 # --------------------------------------------------
 # APPLICATION CREDITS
