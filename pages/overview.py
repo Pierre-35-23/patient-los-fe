@@ -1,7 +1,7 @@
 
 import json
 from pathlib import Path
-
+import plotly.express as px
 import pandas as pd
 import streamlit as st
 
@@ -80,7 +80,7 @@ st.markdown(
 st.markdown(
     """
     <div class="hero">
-        <h1>PatientLOS</h1>
+        <h1>BedAhead</h1>
         <p>
             Hospital admission analytics and
             length-of-stay insights
@@ -92,7 +92,7 @@ st.markdown(
 
 st.markdown(
     """
-    Welcome to PatientLOS. Explore hospital admission patterns,
+    Welcome to BedAhead. Explore hospital admission patterns,
     patient characteristics and clinical information, and
     investigate experimental length-of-stay predictions.
     """
@@ -122,19 +122,19 @@ with col1:
 with col2:
     st.metric(
         "Average Length of Stay",
-        f"{los['mean_days']:.2f} days",
+        f"{los['mean_days']:.0f} days",
     )
 
 with col3:
     st.metric(
         "Median Length of Stay",
-        f"{los['median_days']:.2f} days",
+        f"{los['median_days']:.0f} days",
     )
 
 with col4:
     st.metric(
         "Long-Stay Admissions",
-        f"{los['long_stay_percentage']:.2f}%",
+        f"{los['long_stay_percentage']:.0f}%",
     )
 
 st.caption(
@@ -161,35 +161,16 @@ with col1:
     st.metric(
         "Short Stay",
         f"{los['short_stays']:,}",
-        f"{los['short_stay_percentage']:.2f}% of admissions",
+        f"{los['short_stay_percentage']:.0f}% of admissions",
     )
 
 with col2:
     st.metric(
         "Long Stay",
         f"{los['long_stays']:,}",
-        f"{los['long_stay_percentage']:.2f}% of admissions",
+        f"{los['long_stay_percentage']:.0f}% of admissions",
     )
 
-los_chart = pd.DataFrame(
-    {
-        "Admission Category": [
-            "Short stay (<4 days)",
-            "Long stay (4+ days)",
-        ],
-        "Admissions": [
-            los["short_stays"],
-            los["long_stays"],
-        ],
-    }
-)
-
-st.bar_chart(
-    los_chart,
-    x="Admission Category",
-    y="Admissions",
-    color="#176b87",
-)
 
 st.divider()
 
@@ -211,13 +192,29 @@ admission_df = admission_df.sort_values(
     ascending=True,
 )
 
-st.bar_chart(
-    admission_df,
-    x="category",
-    y="count",
-    horizontal=True,
-    color="#176b87",
-)
+with st.expander("View Admission Types Chart", expanded=True):
+    fig = px.bar(
+        admission_df,
+        x="count",
+        y="category",
+        orientation="h",
+        text="count",
+        color_discrete_sequence=["#176b87"],
+        labels={
+            "count": "Number of Admissions",
+            "category": "Admission Type",
+        },
+    )
+
+    fig.update_layout(
+        height=400,
+        xaxis_title="Number of Admissions",
+        yaxis_title="Admission Type",
+        xaxis=dict(tickformat=","),
+        margin=dict(l=20, r=20, t=20, b=20),
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
 
@@ -235,19 +232,44 @@ st.caption(
 col1, col2 = st.columns(2)
 
 with col1:
-    st.metric("Average Patient Age", f"{age['mean_years']:.1f} years")
+    st.metric("Average Patient Age", f"{age['mean_years']:.0f} years")
 
 with col2:
-    st.metric("Median Patient Age", f"{age['median_years']:.1f} years")
+    st.metric("Median Patient Age", f"{age['median_years']:.0f} years")
 
 age_df = pd.DataFrame(age["distribution"])
 
-st.bar_chart(
-    age_df,
-    x="category",
-    y="count",
-    color="#27856b",
+
+with st.expander("View Patient Age Distribution", expanded=True):
+    fig = px.bar(
+        age_df,
+        x="count",
+        y="category",
+        orientation="h",
+        text="count",
+        color_discrete_sequence=["#27856b"],
+        labels={
+            "count": "Number of Patients",
+            "category": "Age Group",
+        },
+    )
+
+    fig.update_layout(
+        height=400,
+        xaxis_title="Number of Patients",
+        yaxis_title="Age Group",
+        yaxis=dict(tickformat=","),
+        margin=dict(l=20, r=20, t=20, b=20),
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.caption(
+    "Note: The source dataset contains adult patients aged 18 and above only."
 )
+
+
+
 
 st.divider()
 
@@ -280,13 +302,40 @@ history_df = pd.DataFrame(
     ]
 )
 
-st.bar_chart(
-    history_df,
-    x="Condition",
-    y="Percentage",
-    horizontal=True,
-    color="#176b87",
-)
+history_df["Percentage"] = history_df["Percentage"].round(0)
+
+
+with st.expander("View Medical History Chart", expanded=True):
+    fig = px.bar(
+        history_df,
+        x="Percentage",
+        y="Condition",
+        orientation="h",
+        text="Percentage",
+        color_discrete_sequence=["#176b87"],
+        labels={
+            "Percentage": "Percentage of Patients",
+            "Condition": "Medical Condition",
+        },
+    )
+
+    fig.update_traces(
+        texttemplate="%{text:.0f}%",
+        textposition="outside",
+        cliponaxis=False,
+    )
+
+    fig.update_layout(
+        height=450,
+        xaxis_title="Percentage of Patients",
+        yaxis_title="Medical Condition",
+        xaxis=dict(range=[0, 100], ticksuffix="%"),
+        yaxis=dict(automargin=True),
+        margin=dict(l=20, r=60, t=30, b=40),
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
 
 st.divider()
 
@@ -321,13 +370,40 @@ lab_df = pd.DataFrame(
     ]
 )
 
-st.bar_chart(
-    lab_df,
-    x="Laboratory Test",
-    y="Completion Percentage",
-    horizontal=True,
-    color="#27856b",
+lab_df["Completion Percentage"] = (
+    lab_df["Completion Percentage"].round(0)
 )
+
+with st.expander("View Laboratory Completion Chart", expanded=True):
+    fig = px.bar(
+        lab_df,
+        x="Completion Percentage",
+        y="Laboratory Test",
+        orientation="h",
+        text="Completion Percentage",
+        color_discrete_sequence=["#27856b"],
+        labels={
+            "Completion Percentage": "Completion Rate",
+            "Laboratory Test": "Laboratory Test",
+        },
+    )
+
+    fig.update_traces(
+        texttemplate="%{text:.0f}%",
+        textposition="outside",
+        cliponaxis=False,
+    )
+
+    fig.update_layout(
+        height=500,
+        xaxis_title="Test Completion Percentage",
+        yaxis_title="Laboratory Test",
+        xaxis=dict(range=[0, 110], ticksuffix="%"),
+        yaxis=dict(automargin=True),
+        margin=dict(l=20, r=60, t=30, b=40),
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
 
@@ -336,7 +412,7 @@ st.divider()
 # APPLICATION NAVIGATION
 # --------------------------------------------------
 
-st.subheader("Explore PatientLOS")
+st.subheader("Explore BedAhead")
 
 st.markdown(
     "Navigate to the different sections of the application."
@@ -345,12 +421,6 @@ st.markdown(
 col1, col2 = st.columns(2)
 
 with col1:
-    st.page_link(
-        "pages/dataset.py",
-        label="Explore the Dataset",
-        icon=":material/analytics:",
-    )
-
     st.page_link(
         "pages/prediction.py",
         label="Generate a Patient Prediction",
@@ -373,7 +443,7 @@ with col2:
 st.divider()
 
 st.info(
-    "PatientLOS is an experimental machine learning project. "
+    "BedAhead is an experimental machine learning project. "
     "Its predictions have not been clinically validated and "
     "must not be used to make patient care, treatment or "
     "discharge decisions."
