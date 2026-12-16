@@ -20,7 +20,7 @@ def predict_patient(patient_data: dict) -> dict:
 
     payload = {
         "patient_data": patient_data,
-        "model_version": "model_3f_logreg",
+        "model_version": "xgboost",
     }
 
     response = httpx.post(

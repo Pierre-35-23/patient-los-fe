@@ -1,0 +1,105 @@
+{
+  "dataset": {
+    "total_admissions": 546028,
+    "valid_admissions": 545853,
+    "excluded_negative_los": 175
+  },
+  "length_of_stay": {
+    "mean_days": 4.76,
+    "median_days": 2.82,
+    "short_stays": 346792,
+    "long_stays": 199061,
+    "short_stay_percentage": 63.53,
+    "long_stay_percentage": 36.47
+  },
+  "age": {
+    "mean_years": 59.2,
+    "median_years": 61.0,
+    "distribution": [
+      {
+        "category": "18\u201329",
+        "count": 47181,
+        "percentage": 8.64
+      },
+      {
+        "category": "30\u201344",
+        "count": 84203,
+        "percentage": 15.43
+      },
+      {
+        "category": "45\u201359",
+        "count": 126870,
+        "percentage": 23.24
+      },
+      {
+        "category": "60\u201374",
+        "count": 156981,
+        "percentage": 28.76
+      },
+      {
+        "category": "75+",
+        "count": 130618,
+        "percentage": 23.93
+      }
+    ]
+  },
+  "admission_types": [
+    {
+      "category": "AMBULATORY OBSERVATION",
+      "count": 7194,
+      "percentage": 1.32
+    },
+    {
+      "category": "DIRECT EMER.",
+      "count": 21968,
+      "percentage": 4.02
+    },
+    {
+      "category": "DIRECT OBSERVATION",
+      "count": 24545,
+      "percentage": 4.5
+    },
+    {
+      "category": "ELECTIVE",
+      "count": 13130,
+      "percentage": 2.41
+    },
+    {
+      "category": "EU OBSERVATION",
+      "count": 119400,
+      "percentage": 21.87
+    },
+    {
+      "category": "EW EMER.",
+      "count": 177381,
+      "percentage": 32.5
+    },
+    {
+      "category": "OBSERVATION ADMIT",
+      "count": 84429,
+      "percentage": 15.47
+    },
+    {
+      "category": "SURGICAL SAME DAY ADMISSION",
+      "count": 42896,
+      "percentage": 7.86
+    },
+    {
+      "category": "URGENT",
+      "count": 54910,
+      "percentage": 10.06
+    }
+  ],
+  "medical_history_percentage": {
+    "previous_heart_failure": 12.78,
+    "previous_diabetes": 18.68,
+    "previous_chronic_kidney_disease": 13.53
+  },
+  "laboratory_completion_percentage": {
+    "creatinine": 63.87,
+    "bun": 63.26,
+    "sodium": 62.99,
+    "wbc": 65.01,
+    "hemoglobin": 65.03
+  }
+}
