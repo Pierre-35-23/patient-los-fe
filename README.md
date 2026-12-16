@@ -9,7 +9,7 @@ The frontend communicates with a separate FastAPI backend, which serves the mach
 - **Frontend:** Streamlit
 - **Backend:** FastAPI
 - **Deployment:** Streamlit Community Cloud (frontend) and Google Cloud Run (backend)
-- **Current model:** `model_3f_logreg` (Logistic Regression)
+- **Current model:** `xgboost` (XGBoost)
 
 ## Prediction categories
 
@@ -18,13 +18,13 @@ The application predicts one of two categories:
 - **Short stay:** Hospital stay under 4 days.
 - **Long stay:** Hospital stay of 4 days or longer.
 
-The currently deployed model uses three features:
+The deployed model uses 11 features:
 
-- Admission type
-- Age at admission
-- Number of prior admissions
+- Admission type, age at admission and number of prior admissions (required)
+- Previous heart failure, diabetes and chronic kidney disease (optional)
+- Creatinine, BUN, sodium, white blood cell count and haemoglobin (optional)
 
-Additional medical-history and laboratory fields may be collected by the interface, but they are not used by the current model.
+Optional fields can be left empty if unknown. They are then sent as `null` and handled by the model as missing values, exactly as in training.
 
 ## Requirements
 
@@ -58,7 +58,7 @@ For local development, create:
 Add:
 
 ```toml
-PATIENTLOS_API_URL = "https://patientlos-api-ozb5ciha4q-ew.a.run.app"
+PATIENTLOS_API_URL = "https://patientlos-api-953315719303.europe-west1.run.app"
 ```
 
 The application also supports the `PATIENTLOS_API_URL` environment variable.
@@ -87,6 +87,9 @@ The frontend is designed for deployment through Streamlit Community Cloud.
 4. Deploy the application.
 
 The backend remains independently hosted on Google Cloud Run.
+
+- Live app: `https://pierre-35-23-patient-los-fe-app-neojpr.streamlit.app/`
+- Live API: `https://patientlos-api-953315719303.europe-west1.run.app`
 
 ## Important disclaimer
 
