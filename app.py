@@ -42,11 +42,6 @@ explainability = st.Page(
     icon=":material/psychology:",
 )
 
-#what_if = st.Page(
-    "pages/what_if.py",
-    title="What-if Analysis",
-    icon=":material/tune:",
-)
 
 # --------------------------------------------------
 # SIDEBAR NAVIGATION
