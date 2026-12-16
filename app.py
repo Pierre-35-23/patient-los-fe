@@ -53,7 +53,6 @@ pg = st.navigation(
         dataset,
         prediction,
         explainability,
-        what_if,
     ],
     position="sidebar",
 )
