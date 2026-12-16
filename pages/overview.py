@@ -364,11 +364,6 @@ with col2:
         icon=":material/psychology:",
     )
 
-    st.page_link(
-        "pages/what_if.py",
-        label="Explore What-if Analysis",
-        icon=":material/tune:",
-    )
 
 
 # --------------------------------------------------
