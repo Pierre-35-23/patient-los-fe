@@ -24,7 +24,7 @@ st.markdown(
         .hero {
             padding: 1.8rem 2rem;
             border-radius: 16px;
-            background: linear-gradient(120deg, #102a43, #176b87);
+            background: #14213D;
             color: white;
             margin-bottom: 1.5rem;
         }
@@ -33,19 +33,43 @@ st.markdown(
             color: white;
             font-size: 2.3rem;
             margin-bottom: 0.3rem;
-            text-align: center;
         }
 
         .hero p {
-            color: #e0f2fe;
+            color: #F8F0E4;
             margin-bottom: 0;
             font-size: 1rem;
         }
 
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-head h3 {
+            margin: 0;
+            padding: 0;
+            font-size: 1.5rem;
+        }
+
+        .section-num {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background: rgba(184, 64, 15, 0.10);
+            color: #B8400F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
         .section-caption {
-            color: #64748b;
-            margin-top: -0.5rem;
-            margin-bottom: 1rem;
+            color: #4D4B47;
+            margin: 0.25rem 0 1rem 2.75rem;
+            font-size: 0.9rem;
         }
 
         div[data-testid="stForm"] {
@@ -67,21 +91,26 @@ st.markdown(
         }
 
         div.stButton > button[kind="primary"] {
-    background-color: #176b87;
-    color: white;
-    border: 1px solid #176b87;
-    font-weight: 600;
-}
+            background-color: #14213D;
+            color: white;
+            border: 1px solid #14213D;
+            min-height: 3.25rem;
+        }
 
-div.stButton > button[kind="primary"]:hover {
-    background-color: #102a43;
-    border-color: #102a43;
-    color: white;
-}
+        div.stButton > button[kind="primary"]:hover {
+            background-color: #2A3550;
+            border-color: #2A3550;
+            color: white;
+        }
+
+        div.stButton > button[kind="primary"] p {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
 
         .disclaimer {
-            background: rgba(217, 119, 6, 0.09);
-            border-left: 4px solid #d97706;
+            background: rgba(184, 64, 15, 0.08);
+            border-left: 4px solid #B8400F;
             padding: 1rem;
             border-radius: 6px;
             font-size: 0.9rem;
@@ -112,11 +141,8 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.divider()
-
-
 # --------------------------------------------------
-# CONSTANTS
+#  CONSTANTS
 # --------------------------------------------------
 
 ADMISSION_TYPES = [
@@ -136,20 +162,35 @@ ADMISSION_TYPES = [
 # INPUT HELPERS
 # --------------------------------------------------
 
-def optional_lab(label: str, key: str):
+def section_header(number: int, title: str, caption: str):
+    """Show a numbered section title with a short caption."""
+
+    st.markdown(
+        f"""
+        <div class="section-head">
+            <span class="section-num">{number}</span>
+            <h3>{title}</h3>
+        </div>
+        <div class="section-caption">{caption}</div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+def optional_lab(label: str, key: str, unit: str):
     """Collect an optional laboratory measurement."""
 
     provided = st.checkbox(
-        f"Provide {label}",
+        f"Provide {label} ({unit})",
         key=f"{key}_provided",
     )
 
     if provided:
         return st.number_input(
-            label,
+            f"{label} ({unit})",
             key=key,
             value=0.0,
             format="%.2f",
+            label_visibility="collapsed",
         )
 
     return None
@@ -177,92 +218,95 @@ def optional_history(label: str, key: str):
 # PATIENT INPUT FORM
 # --------------------------------------------------
 
-st.header("1. Admission information")
-st.caption("Enter the patient's basic admission details.")
-
-col1, col2 = st.columns(2)
-
-with col1:
-    admission_type = st.selectbox(
-        "Admission type",
-        options=ADMISSION_TYPES,
+with st.container(border=True):
+    section_header(
+        1,
+        "Admission information",
+        "Enter the patient's basic admission details.",
     )
 
-    age = st.number_input(
-        "Age at admission",
-        min_value=0,
-        max_value=120,
-        value=25,
-        step=1,
-        format="%d",
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        admission_type = st.selectbox(
+            "Admission type",
+            options=ADMISSION_TYPES,
+        )
+
+    with col2:
+        prior_admissions = st.number_input(
+            "Number of prior admissions",
+            min_value=0,
+            value=0,
+            step=1,
+        )
+
+    with col3:
+        age = st.number_input(
+            "Age at admission",
+            min_value=0,
+            max_value=120,
+            value=25,
+            step=1,
+            format="%d",
+        )
+
+with st.container(border=True):
+    section_header(
+        2,
+        "Medical history",
+        "Select Yes or No where information is available. "
+        "Leave unknown information as Not provided.",
     )
 
-with col2:
-    prior_admissions = st.number_input(
-        "Number of prior admissions",
-        min_value=0,
-        value=0,
-        step=1,
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        previous_heart_failure = optional_history(
+            "Previous heart failure",
+            "heart_failure",
+        )
+
+    with col2:
+        previous_diabetes = optional_history(
+            "Previous diabetes",
+            "diabetes",
+        )
+
+    with col3:
+        previous_chronic_kidney_disease = optional_history(
+            "Previous chronic kidney disease",
+            "kidney_disease",
+        )
+
+with st.container(border=True):
+    section_header(
+        3,
+        "Laboratory measurements",
+        "Select the measurements available for this patient. "
+        "Their input fields will appear immediately.",
     )
 
-st.divider()
+    col1, col2 = st.columns(2)
 
-st.header("2. Medical history")
-st.caption(
-    "Select Yes or No where information is available. "
-    "Leave unknown information as Not provided."
-)
+    with col1:
+        creatinine_mean = optional_lab(
+            "Creatinine", "creatinine", "mg/dL"
+        )
+        bun_mean = optional_lab(
+            "Blood urea nitrogen (BUN)", "bun", "mg/dL"
+        )
+        sodium_mean = optional_lab(
+            "Sodium", "sodium", "mEq/L"
+        )
 
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    previous_heart_failure = optional_history(
-        "Previous heart failure",
-        "heart_failure",
-    )
-
-with col2:
-    previous_diabetes = optional_history(
-        "Previous diabetes",
-        "diabetes",
-    )
-
-with col3:
-    previous_chronic_kidney_disease = optional_history(
-        "Previous chronic kidney disease",
-        "kidney_disease",
-    )
-
-st.divider()
-
-st.header("3. Laboratory measurements")
-st.caption(
-    "Select the measurements available for this patient. "
-    "Their input fields will appear immediately."
-)
-
-col1, col2 = st.columns(2)
-
-with col1:
-    creatinine_mean = optional_lab(
-        "Creatinine", "creatinine"
-    )
-    bun_mean = optional_lab(
-        "Blood urea nitrogen (BUN)", "bun"
-    )
-    sodium_mean = optional_lab(
-        "Sodium", "sodium"
-    )
-
-with col2:
-    wbc_mean = optional_lab(
-        "White blood cell count (WBC)", "wbc"
-    )
-    hemoglobin_mean = optional_lab(
-        "Haemoglobin", "hemoglobin"
-    )
-
-st.divider()
+    with col2:
+        wbc_mean = optional_lab(
+            "White blood cell count (WBC)", "wbc", "K/µL"
+        )
+        hemoglobin_mean = optional_lab(
+            "Haemoglobin", "hemoglobin", "g/dL"
+        )
 
 submitted = st.button(
     "Generate prediction",
@@ -312,10 +356,10 @@ if submitted:
         st.markdown("#### Prediction result")
 
         if category == "long_stay":
-            result_colour = "#d97706"
+            result_colour = "#B8400F"
             result_label = "Long stay (4 days or longer)"
         else:
-            result_colour = "#176b87"
+            result_colour = "#14213D"
             result_label = "Short stay (under 4 days)"
 
         st.markdown(
