@@ -1,0 +1,78 @@
+[
+  {
+    "feature": "pipeline-2__admission_type_EU OBSERVATION",
+    "mean_absolute_shap": 1.0805057287216187
+  },
+  {
+    "feature": "pipeline-2__admission_type_DIRECT OBSERVATION",
+    "mean_absolute_shap": 0.2038659006357193
+  },
+  {
+    "feature": "pipeline-1__hemoglobin_mean",
+    "mean_absolute_shap": 0.18286308646202087
+  },
+  {
+    "feature": "pipeline-1__wbc_mean",
+    "mean_absolute_shap": 0.18231533467769623
+  },
+  {
+    "feature": "pipeline-1__sodium_mean",
+    "mean_absolute_shap": 0.17675599455833435
+  },
+  {
+    "feature": "pipeline-1__bun_mean",
+    "mean_absolute_shap": 0.12226617336273193
+  },
+  {
+    "feature": "pipeline-2__admission_type_EW EMER.",
+    "mean_absolute_shap": 0.10524410009384155
+  },
+  {
+    "feature": "pipeline-1__creatinine_mean",
+    "mean_absolute_shap": 0.09966686367988586
+  },
+  {
+    "feature": "pipeline-2__admission_type_AMBULATORY OBSERVATION",
+    "mean_absolute_shap": 0.09346327185630798
+  },
+  {
+    "feature": "pipeline-1__prior_admissions",
+    "mean_absolute_shap": 0.09200875461101532
+  },
+  {
+    "feature": "pipeline-1__age_at_admission",
+    "mean_absolute_shap": 0.08089344948530197
+  },
+  {
+    "feature": "pipeline-2__admission_type_URGENT",
+    "mean_absolute_shap": 0.04276811331510544
+  },
+  {
+    "feature": "pipeline-2__admission_type_SURGICAL SAME DAY ADMISSION",
+    "mean_absolute_shap": 0.03593241423368454
+  },
+  {
+    "feature": "pipeline-1__previous_heart_failure",
+    "mean_absolute_shap": 0.02342071942985058
+  },
+  {
+    "feature": "pipeline-1__previous_diabetes",
+    "mean_absolute_shap": 0.022439083084464073
+  },
+  {
+    "feature": "pipeline-2__admission_type_OBSERVATION ADMIT",
+    "mean_absolute_shap": 0.019094593822956085
+  },
+  {
+    "feature": "pipeline-1__previous_chronic_kidney_disease",
+    "mean_absolute_shap": 0.014306887052953243
+  },
+  {
+    "feature": "pipeline-2__admission_type_ELECTIVE",
+    "mean_absolute_shap": 0.01426729653030634
+  },
+  {
+    "feature": "pipeline-2__admission_type_DIRECT EMER.",
+    "mean_absolute_shap": 0.0083041125908494
+  }
+]
