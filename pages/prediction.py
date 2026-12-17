@@ -134,7 +134,7 @@ st.markdown(
     """
 
 <div class="hero">
-    <h1>Understand and predict hospital length of stay</h1>
+    <h1>BedAhead App</h1>
     <p>Hospital admission insights and length of stay predictions</p>
 </div>
     """,
@@ -368,8 +368,6 @@ if submitted:
             st.error("The backend returned an unknown category.")
             st.stop()
 
-        st.markdown("#### Prediction result")
-
         if category == "long_stay":
             result_colour = "#B8400F"
             result_label = "Long stay (4 days or longer)"
@@ -389,7 +387,7 @@ if submitted:
                 <h3 style="color: {result_colour}; margin: 0;">
                     {result_label}
                 </h3>
-                <p style="margin: 0.5rem 0 0 0;">Probability: {(long_probability if category == "long_stay" else short_probability):.1%}</p>
+                <p style="margin: 0.75rem 0 0 0; font-size: 22px; font-weight: 600;">Probability: {(long_probability if category == "long_stay" else short_probability):.1%}</p>
             </div>
             """,
             unsafe_allow_html=True,

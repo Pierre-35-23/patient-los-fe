@@ -80,7 +80,7 @@ st.markdown(
 st.markdown(
     """
     <div class="hero">
-        <h1>BedAhead</h1>
+        <h1>BedAhead App</h1>
         <p>
             Hospital admission analytics and
             length-of-stay insights
