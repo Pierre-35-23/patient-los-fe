@@ -389,10 +389,7 @@ if submitted:
                 <h3 style="color: {result_colour}; margin: 0;">
                     {result_label}
                 </h3>
-                <p style="margin: 0.5rem 0 0 0;">
-                   Probability: {(long_probability if category == "long_stay" else short_probability):.1%}
-                    { " " if category == "long_stay" else "" }
-                </p>
+                <p style="margin: 0.5rem 0 0 0;">Probability: {(long_probability if category == "long_stay" else short_probability):.1%}</p>
             </div>
             """,
             unsafe_allow_html=True,

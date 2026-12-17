@@ -6,7 +6,7 @@ from streamlit.errors import StreamlitSecretNotFoundError
 
 
 def get_api_base_url() -> str:
-    """Get the backend URL from secrets, environment, or local default."""
+    """Get the backend URL from secrets, environment, or deployed default."""
 
     try:
         secret_url = st.secrets.get("PATIENTLOS_API_URL")
@@ -16,7 +16,7 @@ def get_api_base_url() -> str:
     return (
         secret_url
         or os.getenv("PATIENTLOS_API_URL")
-        or "http://127.0.0.1:8000"
+        or "https://patientlos-api-953315719303.europe-west1.run.app"
     ).rstrip("/")
 
 
