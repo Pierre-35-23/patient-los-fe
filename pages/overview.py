@@ -92,16 +92,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.markdown(
-    """
-    Welcome to BedAhead. Explore hospital admission patterns,
-    patient characteristics and clinical information, and
-    investigate experimental length-of-stay predictions.
-    """
-)
-
-st.divider()
-
 
 with st.container(border=True):
     # --------------------------------------------------
