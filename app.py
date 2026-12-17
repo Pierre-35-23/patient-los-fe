@@ -5,7 +5,7 @@ import streamlit as st
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="Bed Ahead | Hospital Analytics",
+    page_title="BedAhead | Hospital Analytics",
     page_icon="🏥",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -51,16 +51,21 @@ pg = st.navigation(
 # APPLICATION CREDITS
 # --------------------------------------------------
 
+
 with st.sidebar:
     st.divider()
     st.caption("Developed by")
+
     st.markdown(
-        """
-        Raman Baghel
-        Julia Esser
-        Helio Mathias
-        Peter Muthee
-        """
+        "[Raman Baghel](https://www.linkedin.com/in/raman-baghel/)"
     )
+    st.markdown(
+        "[Julia Esser](https://www.linkedin.com/in/jesser2903/)"
+    )
+    st.markdown(
+        "[Helio Mathias](https://www.linkedin.com/in/heliomathias/)"
+    )
+    st.markdown("Peter Muthee")
+
 
 pg.run()

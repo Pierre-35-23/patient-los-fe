@@ -157,6 +157,18 @@ ADMISSION_TYPES = [
     "URGENT",
 ]
 
+ADMISSION_TYPE_LABELS = {
+    "AMBULATORY OBSERVATION": "Ambulatory observation",
+    "DIRECT EMER.": "Direct emergency admission",
+    "DIRECT OBSERVATION": "Direct observation admission",
+    "ELECTIVE": "Elective admission",
+    "EU OBSERVATION": "Emergency unit observation",
+    "EW EMER.": "Emergency ward emergency admission",
+    "OBSERVATION ADMIT": "Observation admission",
+    "SURGICAL SAME DAY ADMISSION": "Surgical same-day admission",
+    "URGENT": "Urgent admission",
+}
+
 
 # --------------------------------------------------
 # INPUT HELPERS
@@ -214,10 +226,6 @@ def optional_history(label: str, key: str):
     return None
 
 
-# --------------------------------------------------
-# PATIENT INPUT FORM
-# --------------------------------------------------
-
 with st.container(border=True):
     section_header(
         1,
@@ -231,17 +239,10 @@ with st.container(border=True):
         admission_type = st.selectbox(
             "Admission type",
             options=ADMISSION_TYPES,
+            format_func=lambda value: ADMISSION_TYPE_LABELS[value],
         )
 
     with col2:
-        prior_admissions = st.number_input(
-            "Number of prior admissions",
-            min_value=0,
-            value=0,
-            step=1,
-        )
-
-    with col3:
         age = st.number_input(
             "Age at admission",
             min_value=0,
@@ -249,6 +250,14 @@ with st.container(border=True):
             value=25,
             step=1,
             format="%d",
+        )
+
+    with col3:
+        prior_admissions = st.number_input(
+            "Number of prior admissions",
+            min_value=0,
+            value=0,
+            step=1,
         )
 
 with st.container(border=True):
@@ -286,6 +295,12 @@ with st.container(border=True):
         "Select the measurements available for this patient. "
         "Their input fields will appear immediately.",
     )
+
+# --------------------------------------------------
+# PATIENT INPUT FORM
+# --------------------------------------------------
+
+
 
     col1, col2 = st.columns(2)
 
@@ -431,5 +446,5 @@ if submitted:
 st.divider()
 
 st.caption(
-    "PatientLOS | Experimental machine learning application"
+  "BedAhead | Experimental machine learning application"
 )

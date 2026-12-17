@@ -95,11 +95,17 @@
     "previous_diabetes": 18.68,
     "previous_chronic_kidney_disease": 13.53
   },
-  "laboratory_completion_percentage": {
+    "laboratory_completion_percentage": {
     "creatinine": 63.87,
     "bun": 63.26,
     "sodium": 62.99,
     "wbc": 65.01,
     "hemoglobin": 65.03
+  },
+  "overall_recording": {
+    "medical_history_recorded": 27.56,
+    "medical_history_not_recorded": 72.44,
+    "at_least_one_lab_performed": 68.08,
+    "no_lab_performed": 31.92
   }
 }

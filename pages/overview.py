@@ -192,31 +192,39 @@ admission_df = admission_df.sort_values(
     ascending=True,
 )
 
-with st.expander("View Admission Types Chart", expanded=True):
+with st.expander("View Admission Type Distribution", expanded=True):
     fig = px.bar(
         admission_df,
         x="count",
         y="category",
         orientation="h",
         text="count",
-        color_discrete_sequence=["#176b87"],
+        color_discrete_sequence=["#14213D"],
         labels={
             "count": "Number of Admissions",
             "category": "Admission Type",
         },
     )
 
+    fig.update_traces(
+        texttemplate="%{text:,.0f}",
+        textposition="outside",
+        cliponaxis=False,
+    )
+
     fig.update_layout(
-        height=400,
+        height=520,
         xaxis_title="Number of Admissions",
         yaxis_title="Admission Type",
         xaxis=dict(tickformat=","),
-        margin=dict(l=20, r=20, t=20, b=20),
+        yaxis=dict(
+            automargin=True,
+            tickfont=dict(size=13),
+        ),
+        margin=dict(l=40, r=100, t=30, b=50),
     )
 
     st.plotly_chart(fig, use_container_width=True)
-
-st.divider()
 
 
 # --------------------------------------------------
@@ -247,7 +255,7 @@ with st.expander("View Patient Age Distribution", expanded=True):
         y="category",
         orientation="h",
         text="count",
-        color_discrete_sequence=["#27856b"],
+        color_discrete_sequence=["#14213D"],
         labels={
             "count": "Number of Patients",
             "category": "Age Group",
@@ -304,38 +312,72 @@ history_df = pd.DataFrame(
 
 history_df["Percentage"] = history_df["Percentage"].round(0)
 
+with st.expander("View Medical History Charts", expanded=True):
+    col1, col2 = st.columns([1.5, 1])
 
-with st.expander("View Medical History Chart", expanded=True):
-    fig = px.bar(
-        history_df,
-        x="Percentage",
-        y="Condition",
-        orientation="h",
-        text="Percentage",
-        color_discrete_sequence=["#176b87"],
-        labels={
-            "Percentage": "Percentage of Patients",
-            "Condition": "Medical Condition",
-        },
-    )
+    with col1:
+        fig = px.bar(
+            history_df,
+            x="Percentage",
+            y="Condition",
+            orientation="h",
+            text="Percentage",
+            color_discrete_sequence=["#176b87"],
+            labels={
+                "Percentage": "Percentage of Patients",
+                "Condition": "Medical Condition",
+            },
+        )
 
-    fig.update_traces(
-        texttemplate="%{text:.0f}%",
-        textposition="outside",
-        cliponaxis=False,
-    )
+        fig.update_traces(
+            texttemplate="%{text:.0f}%",
+            textposition="outside",
+            cliponaxis=False,
+        )
 
-    fig.update_layout(
-        height=450,
-        xaxis_title="Percentage of Patients",
-        yaxis_title="Medical Condition",
-        xaxis=dict(range=[0, 100], ticksuffix="%"),
-        yaxis=dict(automargin=True),
-        margin=dict(l=20, r=60, t=30, b=40),
-    )
+        fig.update_layout(
+            height=400,
+            xaxis_title="Percentage of Patients",
+            yaxis_title="Medical Condition",
+            xaxis=dict(range=[0, 100], ticksuffix="%"),
+            yaxis=dict(automargin=True),
+            margin=dict(l=20, r=60, t=30, b=40),
+        )
 
-    st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True)
 
+    with col2:
+        history_recorded = summary["overall_recording"][
+            "medical_history_recorded"
+        ]
+
+        history_chart_df = pd.DataFrame({
+            "Status": ["At least one condition recorded", "None recorded"],
+            "Admissions": [history_recorded, 100 - history_recorded],
+        })
+
+        fig = px.pie(
+            history_chart_df,
+            names="Status",
+            values="Admissions",
+            hole=0.6,
+            color="Status",
+            color_discrete_map={
+                "At least one condition recorded": "#176b87",
+                "None recorded": "#DCE3EA",
+            },
+        )
+
+        fig.update_traces(textinfo="percent", textposition="inside")
+
+        fig.update_layout(
+            title="Overall Medical History Recording",
+            height=400,
+            showlegend=True,
+            margin=dict(l=10, r=10, t=50, b=10),
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
 
@@ -374,36 +416,72 @@ lab_df["Completion Percentage"] = (
     lab_df["Completion Percentage"].round(0)
 )
 
-with st.expander("View Laboratory Completion Chart", expanded=True):
-    fig = px.bar(
-        lab_df,
-        x="Completion Percentage",
-        y="Laboratory Test",
-        orientation="h",
-        text="Completion Percentage",
-        color_discrete_sequence=["#27856b"],
-        labels={
-            "Completion Percentage": "Completion Rate",
-            "Laboratory Test": "Laboratory Test",
-        },
-    )
+with st.expander("View Laboratory Completion Charts", expanded=True):
+    col1, col2 = st.columns([1.5, 1])
 
-    fig.update_traces(
-        texttemplate="%{text:.0f}%",
-        textposition="outside",
-        cliponaxis=False,
-    )
+    with col1:
+        fig = px.bar(
+            lab_df,
+            x="Completion Percentage",
+            y="Laboratory Test",
+            orientation="h",
+            text="Completion Percentage",
+            color_discrete_sequence=["#176b87"],
+            labels={
+                "Completion Percentage": "Percentage of Admissions",
+                "Laboratory Test": "Laboratory Test",
+            },
+        )
 
-    fig.update_layout(
-        height=500,
-        xaxis_title="Test Completion Percentage",
-        yaxis_title="Laboratory Test",
-        xaxis=dict(range=[0, 110], ticksuffix="%"),
-        yaxis=dict(automargin=True),
-        margin=dict(l=20, r=60, t=30, b=40),
-    )
+        fig.update_traces(
+            texttemplate="%{text:.0f}%",
+            textposition="outside",
+            cliponaxis=False,
+        )
 
-    st.plotly_chart(fig, use_container_width=True)
+        fig.update_layout(
+            height=400,
+            xaxis_title="Percentage of Admissions",
+            yaxis_title="Laboratory Test",
+            xaxis=dict(range=[0, 100], ticksuffix="%"),
+            yaxis=dict(automargin=True),
+            margin=dict(l=20, r=60, t=30, b=40),
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
+
+    with col2:
+        lab_recorded = summary["overall_recording"][
+            "at_least_one_lab_performed"
+        ]
+
+        lab_chart_df = pd.DataFrame({
+            "Status": ["At least one test performed", "No tests performed"],
+            "Admissions": [lab_recorded, 100 - lab_recorded],
+        })
+
+        fig = px.pie(
+            lab_chart_df,
+            names="Status",
+            values="Admissions",
+            hole=0.6,
+            color="Status",
+            color_discrete_map={
+                "At least one test performed": "#176b87",
+                "No tests performed": "#DCE3EA",
+            },
+        )
+
+        fig.update_traces(textinfo="percent", textposition="inside")
+
+        fig.update_layout(
+            title="Overall Laboratory Test Coverage",
+            height=400,
+            showlegend=True,
+            margin=dict(l=10, r=10, t=50, b=10),
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
 
