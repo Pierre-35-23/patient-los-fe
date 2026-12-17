@@ -31,7 +31,7 @@ st.markdown(
 
         .hero h1 {
             color: white;
-            font-size: 2.3rem;
+            font-size: 2.4rem;
             margin-bottom: 0.3rem;
         }
 

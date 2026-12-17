@@ -65,7 +65,7 @@ with st.sidebar:
     st.markdown(
         "[Helio Mathias](https://www.linkedin.com/in/heliomathias/)"
     )
-    st.markdown("Peter Muthee")
+    st.markdown("[Peter Muthee](http://www.linkedin.com/in/peter-muthee-3b6017457)")
 
 
 pg.run()
