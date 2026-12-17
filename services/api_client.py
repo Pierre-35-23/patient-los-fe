@@ -1,15 +1,20 @@
-
 import os
 
 import httpx
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 
 
 def get_api_base_url() -> str:
-    """Get the backend URL from Streamlit secrets or environment."""
+    """Get the backend URL from secrets, environment, or local default."""
+
+    try:
+        secret_url = st.secrets.get("PATIENTLOS_API_URL")
+    except StreamlitSecretNotFoundError:
+        secret_url = None
 
     return (
-        st.secrets.get("PATIENTLOS_API_URL")
+        secret_url
         or os.getenv("PATIENTLOS_API_URL")
         or "http://127.0.0.1:8000"
     ).rstrip("/")
